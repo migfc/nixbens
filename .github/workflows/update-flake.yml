@@ -1,0 +1,30 @@
+name: Update flake.lock
+
+on:
+  schedule:
+    # Roda toda segunda-feira às 08:00 UTC
+    - cron: '0 8 * * 1'
+  workflow_dispatch: # Permite rodar manualmente pela aba Actions do GitHub
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Update flake.lock
+        uses: DeterminateSystems/update-flake-lock@main
+        with:
+          pr-title: "chore(nix): update flake.lock"
+          pr-labels: |
+            dependencies
+            automated
+
