@@ -24,8 +24,7 @@ Use o código com cuidado.
 
 
 ### 1. Adicione o nixbeans aos inputs do seu flake.nix
-
-nix
+``` nix
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -48,11 +47,11 @@ nix
     };
   };
 }
+```
 Use o código com cuidado.
 
 ### 2. Configure o módulo no seu home.nix
-
-nix
+``` nix
 { pkgs, ... }:
 
 {
@@ -90,6 +89,7 @@ nix
     ];
   };
 }
+```
 Use o código com cuidado.
 
 ## Referência de Opções (programs.nixbeans)
@@ -123,11 +123,12 @@ extraConfigFiles
 Este repositório utiliza flake-parts, direnv e git-hooks.nix.
 bash
 ### Entra no ambiente de desenvolvimento (ou use `direnv allow`)
-nix develop
+`nix develop`
 
 ### Formata todos os arquivos .nix
-nix fmt
+`nix fmt`
 
 ### Executa todos os testes, linters (statix, deadnix) e hooks
-nix flake check
+`nix flake check`
+
 Use o código com cuidado.
