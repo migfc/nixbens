@@ -122,12 +122,12 @@ extraConfigFiles
 
 Este repositório utiliza flake-parts, direnv e git-hooks.nix.
 bash
-# Entra no ambiente de desenvolvimento (ou use `direnv allow`)
+### Entra no ambiente de desenvolvimento (ou use `direnv allow`)
 nix develop
 
-# Formata todos os arquivos .nix
+### Formata todos os arquivos .nix
 nix fmt
 
-# Executa todos os testes, linters (statix, deadnix) e hooks
+### Executa todos os testes, linters (statix, deadnix) e hooks
 nix flake check
 Use o código com cuidado.
