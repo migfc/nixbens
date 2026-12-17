@@ -1,15 +1,15 @@
-#NixBeans
+# NixBeans
 
 Configuração declarativa e modular para o Apache NetBeans usando Nix Flakes e Home Manager.
 
-Funcionalidades
+## Funcionalidades
 
 • Wrapper declarativo: Configura JDK padrão, tema (Look and Feel), argumentos da JVM (-Xmx, escala HiDPI) e flags extras sem editar arquivos manuais.
 • Gerenciamento de plugins (.nbm): Instala plugins automaticamente na inicialização da IDE via fetchurl ou caminhos locais.
 • Sincronização de preferências: Vincula seu diretório config/ exportado ou gera arquivos .properties individuais dentro de ~/.netbeans/<versão>/config/.
 • Modo Standalone (nix run): Permite testar ou rodar o NetBeans pré-configurado sem instalar no sistema.
 
-Teste Rápido (Sem Instalação)
+## Teste Rápido (Sem Instalação)
 
 Para executar o pacote padrão diretamente via Flakes:
 bash
@@ -20,10 +20,10 @@ bash
 nix run github:seu-usuario/nixbeans/v1.0.0
 Use o código com cuidado.
 
-Instalação com Home Manager
+## Instalação com Home Manager
 
 
-1. Adicione o nixbeans aos inputs do seu flake.nix
+#### 1. Adicione o nixbeans aos inputs do seu flake.nix
 
 nix
 {
@@ -50,7 +50,7 @@ nix
 }
 Use o código com cuidado.
 
-2. Configure o módulo no seu home.nix
+### 2. Configure o módulo no seu home.nix
 
 nix
 { pkgs, ... }:
@@ -92,7 +92,7 @@ nix
 }
 Use o código com cuidado.
 
-Referência de Opções (programs.nixbeans)
+## Referência de Opções (programs.nixbeans)
 
 
 Opção	Tipo	Padrão	Descrição
@@ -118,7 +118,7 @@ extraConfigFiles
 	attrsOf lines	{ }	Arquivos gravados diretamente em ~/.netbeans/<versão>/config/<caminho>.
 
 
-Desenvolvimento e Contribuição
+## Desenvolvimento e Contribuição
 
 Este repositório utiliza flake-parts, direnv e git-hooks.nix.
 bash
