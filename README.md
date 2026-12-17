@@ -23,7 +23,7 @@ Use o código com cuidado.
 ## Instalação com Home Manager
 
 
-#### 1. Adicione o nixbeans aos inputs do seu flake.nix
+### 1. Adicione o nixbeans aos inputs do seu flake.nix
 
 nix
 {
