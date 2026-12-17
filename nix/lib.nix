@@ -1,15 +1,17 @@
-{ ... }:
+_:
 
 {
-  perSystem = { pkgs, lib, ... }:
+  perSystem =
+    { pkgs, lib, ... }:
     let
-      makeNixbeans = {
-        package ? pkgs.netbeans,
-        jdk ? pkgs.jdk21,
-        theme ? "FlatLafDark",
-        jvmArgs ? [ "-Xmx4g" ],
-        extraFlags ? [ ],
-      }:
+      makeNixbeans =
+        {
+          package ? pkgs.netbeans,
+          jdk ? pkgs.jdk21,
+          theme ? "FlatLafDark",
+          jvmArgs ? [ "-Xmx4g" ],
+          extraFlags ? [ ],
+        }:
         pkgs.symlinkJoin {
           name = "nixbeans";
           paths = [ package ];
@@ -28,4 +30,3 @@
       legacyPackages.makeNixbeans = makeNixbeans;
     };
 }
-
